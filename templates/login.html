@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>{{ header }}</title></head>
+<body>
+    <h3>{{ header }}</h3>
+    {% if message %}<p style="color:red">{{ message }}</p>{% endif %}
+    <form action="/login" method="POST">
+        Login: <input name="login" required><br><br>
+        Password: <input type="password" name="passwd" required><br><br>
+        <button>Send</button>
+    </form>
+</body>
+</html>

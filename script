@@ -1,0 +1,44 @@
+-- 1. Таблица ролей (3NF)
+CREATE TABLE user_roles (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	name TEXT NOT NULL,
+	abbr TEXT NOT NULL
+);
+
+-- Тестовые роли
+INSERT INTO user_roles (name, abbr) VALUES 
+	('Administrator', 'A'),
+	('User', 'U');
+
+-- 2. Таблица пользователей
+CREATE TABLE users (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	fio TEXT NOT NULL,
+	login TEXT NOT NULL UNIQUE,
+	passwd TEXT NOT NULL,
+	wrong_logins INTEGER DEFAULT 0,
+	is_blocked INTEGER DEFAULT 0,
+	user_role_id INTEGER NOT NULL REFERENCES user_roles(id)
+);
+
+-- Тестовые пользователи
+-- vasia (Админ), vera и kolia (Юзеры)
+INSERT INTO users (fio, login, passwd, user_role_id) VALUES 
+	('Vasia', 'vasia', '000', 1),
+	('Vera', 'vera', '111', 2),
+	('Kolia', 'kolia', '111', 2);
+
+-- 3. Дополнительная таблица (по заданию)
+CREATE TABLE libraries (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	name TEXT NOT NULL,
+	address TEXT NOT NULL,
+	founding_year TEXT NOT NULL, 
+	books_count TEXT NOT NULL
+);
+
+-- Тестовые данные для доп. таблицы
+INSERT INTO libraries (name, address, founding_year, books_count) VALUES
+	('BookShelf', 'Moscow, Lenina Street', '01-01-2001', '111'),
+	('BooksLikers', 'Moscow, Kuchina Street', '02-02-2002', '222' ),
+	('BooksKeeping', 'St.Petersburg, Gonchar Street', '03-03-2003', '333');
